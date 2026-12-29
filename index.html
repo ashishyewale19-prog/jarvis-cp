@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#071426"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icon.svg">
+<title>JARVIS CP</title>
+<style>
+:root{--bg:#050b16;--panel:#0c1b31;--panel2:#102541;--line:#1c3858;--gold:#d8b66a;--text:#eef4ff;--muted:#9aacc4;--blue:#3d8cff}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at 80% -10%,#17365a 0,transparent 38%),var(--bg);color:var(--text);font:15px -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;padding:env(safe-area-inset-top) 16px env(safe-area-inset-bottom)}
+.wrap{max-width:720px;margin:auto;padding:18px 0 34px}.top{display:flex;align-items:center;gap:12px;margin:8px 0 22px}.logo{width:48px;height:48px;border:1px solid #a88743;border-radius:15px;display:grid;place-items:center;color:var(--gold);font-weight:800;font-size:21px;background:linear-gradient(145deg,#142b49,#071426);box-shadow:0 8px 28px #0008}.brand{font-size:20px;font-weight:800;letter-spacing:1.7px}.sub{color:var(--muted);font-size:11px;letter-spacing:2px;margin-top:3px}.pill{margin-left:auto;border:1px solid #244b70;color:#9ccaff;padding:6px 10px;border-radius:30px;font-size:11px}
+h1{font-size:26px;margin:0 0 7px}p{color:var(--muted);line-height:1.5;margin:0 0 18px}.card{background:linear-gradient(145deg,#0e2038,#091629);border:1px solid var(--line);border-radius:20px;padding:17px;margin:14px 0;box-shadow:0 12px 30px #0003}.label{font-size:12px;color:#b9c9df;font-weight:700;letter-spacing:.8px;text-transform:uppercase;margin:0 0 10px}textarea,input,select{width:100%;border:1px solid #294665;background:#071426;color:var(--text);border-radius:12px;padding:13px;font:inherit;outline:none}textarea{min-height:118px;resize:vertical}input::placeholder,textarea::placeholder{color:#647a96}.row{display:flex;gap:10px}.row>*{flex:1}.btn{border:0;border-radius:12px;padding:13px 15px;background:linear-gradient(135deg,#286ec7,#174a8a);color:white;font-weight:700;font-size:14px;width:100%;margin-top:10px}.btn.secondary{background:#142b46;border:1px solid #2c4e70}.btn.gold{background:linear-gradient(135deg,#d7b568,#9d7732);color:#101827}.small{font-size:12px;color:var(--muted);margin-top:9px}.preview{width:100%;max-height:340px;border-radius:14px;background:#02060c;margin-top:12px;display:none}.out{background:#071426;border:1px solid #25415f;border-radius:12px;padding:13px;margin-top:12px;white-space:pre-wrap;line-height:1.5}.outhead{display:flex;justify-content:space-between;align-items:center;color:var(--gold);font-weight:700;font-size:13px}.copy{width:auto;margin:0;padding:7px 11px;font-size:12px}.footer{text-align:center;color:#637995;font-size:11px;padding:18px 0}.notice{border-left:3px solid var(--gold);padding:9px 11px;background:#1a2636;border-radius:7px;color:#c4d1e2;font-size:12px;line-height:1.5;margin-top:12px}
+</style></head>
+<body><main class="wrap">
+<header class="top"><div class="logo">CP</div><div><div class="brand">JARVIS CP</div><div class="sub">VIDEO • CAPTION • SHARE</div></div><div class="pill">PERSONAL STUDIO</div></header>
+<h1>Your content, simplified.</h1><p>Prepare your video and create fresh captions with a simple AI-assisted workflow.</p>
+<section class="card">
+<div class="label">01 · Video source</div>
+<input id="url" type="url" placeholder="Paste Instagram / Facebook / YouTube link">
+<button class="btn secondary" id="openLink">Open source link</button>
+<div class="small">This opens the original post. JARVIS CP does not bypass platform download restrictions.</div>
+<div style="height:15px"></div>
+<div class="label">Or choose a video from your iPhone</div>
+<input id="videoFile" type="file" accept="video/*">
+<video id="preview" class="preview" controls playsinline></video>
+</section>
+<section class="card">
+<div class="label">02 · Original caption / idea</div>
+<textarea id="caption" placeholder="Paste your caption or describe what happens in the video..."></textarea>
+<div class="row" style="margin-top:12px">
+<div><div class="label">Tone</div><select id="tone"><option>Professional</option><option>Emotional</option><option>Attitude</option><option>Funny</option><option>Motivational</option><option>Simple</option></select></div>
+<div><div class="label">Language</div><select id="lang"><option>Same as input</option><option>English</option><option>Hindi</option><option>Marathi</option></select></div>
+</div>
+<button class="btn gold" id="aiBtn">✦ Create with ChatGPT AI</button>
+<div class="small">Opens ChatGPT with a ready-made prompt. Generate 3 genuinely reworded options, then copy one back here.</div>
+</section>
+<section class="card">
+<div class="label">03 · Final caption</div>
+<textarea id="finalCaption" placeholder="Paste your selected AI caption here..."></textarea>
+<div class="row"><button class="btn secondary" id="copyBtn">Copy caption</button><button class="btn" id="shareBtn">Share / Publish</button></div>
+<div class="notice">Sharing uses the iPhone share sheet. You can choose Facebook, Instagram or another installed app. Direct automatic Facebook Page publishing needs a separately configured Meta integration.</div>
+</section>
+<div class="footer">JARVIS CP · Built for iPhone · Dark Blue Edition</div>
+</main>
+<script>
+const $=id=>document.getElementById(id);
+$('openLink').onclick=()=>{let u=$('url').value.trim();if(!u){alert('Please paste a video link first.');return}try{let x=new URL(u);if(!['http:','https:'].includes(x.protocol))throw 0;location.href=x.href}catch(e){alert('Please enter a valid http or https link.')}};
+let objectUrl;
+$('videoFile').addEventListener('change',e=>{let f=e.target.files[0];if(!f)return;if(objectUrl)URL.revokeObjectURL(objectUrl);objectUrl=URL.createObjectURL(f);$('preview').src=objectUrl;$('preview').style.display='block'});
+$('aiBtn').onclick=()=>{let c=$('caption').value.trim();if(!c){alert('Paste your original caption or describe your video first.');return}let prompt=`Act as a professional social-media caption writer. Rewrite the following caption/idea into 3 genuinely different versions while preserving its meaning and emotional intent. Do not merely change spelling or emojis. Tone: ${$('tone').value}. Language: ${$('lang').value}. For each version, add suitable fresh emojis and 5-8 relevant hashtags. Keep it natural, engaging and not misleading. Do not claim this avoids copyright or platform detection. Return clearly separated Version 1, 2 and 3.\\n\\nOriginal caption/idea:\\n${c}`;location.href='https://chatgpt.com/?q='+encodeURIComponent(prompt)};
+$('copyBtn').onclick=async()=>{let t=$('finalCaption').value.trim();if(!t){alert('Paste your final caption first.');return}try{await navigator.clipboard.writeText(t);$('copyBtn').textContent='Copied ✓';setTimeout(()=>$('copyBtn').textContent='Copy caption',1800)}catch(e){$('finalCaption').select();alert('Select the caption and tap Copy.')}};
+$('shareBtn').onclick=async()=>{let t=$('finalCaption').value.trim();if(!t){alert('Add your final caption first.');return}let f=$('videoFile').files[0];try{if(navigator.share){let data={title:'JARVIS CP caption',text:t};if(f&&navigator.canShare&&navigator.canShare({files:[f]}))data.files=[f];await navigator.share(data)}else{await navigator.clipboard.writeText(t);alert('Caption copied. Open Facebook and paste it.')}}catch(e){}};
+if('serviceWorker' in navigator)window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}));
+</script></body></html>
